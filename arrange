@@ -1,0 +1,16 @@
+#!/bin/bash
+
+for file in ./files/*; do
+	if [ -f "$file" ]; then
+
+		filename=$(basename "$file")
+
+		first_char=${filename:0:1}
+		
+		first_char=$(echo "$first_char" | tr '[:upper:]' '[:lower:]')
+
+		if [ -d "./$first_char" ]; then
+			mv "$file" "./$first_char/"
+		fi
+	fi
+done
